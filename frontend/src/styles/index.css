@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #05070F;
+  color: #e6edf7;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.bg-aurora {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(0,229,255,0.18), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 80% 20%, rgba(139,92,246,0.18), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 60% 80%, rgba(255,61,203,0.12), transparent 60%);
+}
+
+.glass {
+  background: rgba(11, 16, 32, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.glass-strong {
+  background: rgba(11, 16, 32, 0.82);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,229,255,0.15);
+}
+
+.text-glow {
+  text-shadow: 0 0 30px rgba(0,229,255,0.35);
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(0,229,255,0.35); }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.96); opacity: 0.7; }
+  50% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(0.96); opacity: 0.7; }
+}
+.pulse-ring { animation: pulse-ring 2.8s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(0,229,255,0.12) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+.prose-doc p { margin: 0.5rem 0; }
+.prose-doc ul { margin: 0.5rem 0; padding-left: 1.25rem; list-style: disc; }
+.prose-doc ol { margin: 0.5rem 0; padding-left: 1.25rem; list-style: decimal; }
+.prose-doc code { background: rgba(255,255,255,0.08); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.9em; }
+.prose-doc pre { background: rgba(0,0,0,0.35); padding: 0.75rem; border-radius: 0.5rem; overflow-x: auto; }
+.prose-doc a { color: #00E5FF; }
