@@ -27,7 +27,7 @@ def ingest_document(document_id: str) -> None:
 async def _ingest_document_async(document_id: str) -> None:
     
     engine = create_async_engine(
-        settings.DATABASE_URL,
+        settings.database_url,
         pool_pre_ping=True,
         )
 

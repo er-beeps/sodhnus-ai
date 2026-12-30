@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/background.tsx","./src/components/googlesigninbutton.tsx","./src/lib/api.ts","./src/pages/loginpage.tsx","./src/pages/workspacepage.tsx","./src/store/useappstore.ts"],"version":"5.9.3"}

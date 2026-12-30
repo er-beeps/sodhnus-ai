@@ -35,7 +35,15 @@ class Settings(BaseSettings):
     llm_provider: str = "openai"
     openai_api_key: str = ""
     anthropic_api_key: str = ""
+    openrouter_api_url: str = ""
+    openrouter_api_key: str = ""
+
+    # Embeddings: "openai_compatible" (OpenRouter/OpenAI/HF router/Ollama etc.) or "huggingface" (local sentence-transformers)
+    embedding_provider: str = "openai_compatible"
+    embedding_api_url: str = ""   # falls back to openrouter_api_url / provider default
+    embedding_api_key: str = ""   # falls back to openrouter_api_key / openai_api_key
     embedding_model: str = "text-embedding-3-small"
+
     chat_model: str = "gpt-4o-mini"
 
 

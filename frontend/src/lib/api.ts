@@ -101,6 +101,7 @@ export const api = {
     })
   },
   deleteDocument: (id: string) => request<{ ok: boolean }>(`/api/documents/${id}`, { method: 'DELETE' }),
+  retryDocument: (id: string) => request<DocumentItem>(`/api/documents/${id}/retry`, { method: 'POST' }),
 
   listChats: () => request<ChatItem[]>('/api/chats'),
   createChat: (document_ids: string[], title?: string) =>

@@ -3,7 +3,7 @@ import { useDropzone } from 'react-dropzone'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   FileText, Image as ImageIcon, Film, Table2, Plus, Send, LogOut,
-  Trash2, MessageSquare, Sparkles, Loader2, FileUp, Bot, User as UserIcon
+  Trash2, MessageSquare, Sparkles, Loader2, FileUp, Bot, User as UserIcon, RotateCcw
 } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { api, streamAsk, type Citation, type MessageItem } from '../lib/api'
@@ -188,6 +188,16 @@ export function WorkspacePage() {
     setSelectedDocIds(selectedDocIds.filter((x) => x !== id))
   }
 
+  async function handleRetryDoc(id: string) {
+    try {
+      const doc = await api.retryDocument(id)
+      setDocuments(useAppStore.getState().documents.map((d) => (d.id === id ? doc : d)))
+      setStatusMsg(`Retry queued: ${doc.filename}`)
+    } catch (e) {
+      setStatusMsg(e instanceof Error ? e.message : 'Retry failed')
+    }
+  }
+
   async function handleDeleteChat(id: string) {
     await api.deleteChat(id).catch(() => {})
     const next = chats.filter((c) => c.id !== id)
@@ -283,9 +293,16 @@ export function WorkspacePage() {
                       </div>
                       {doc.error && <p className="mt-1 truncate text-[10px] text-red-400" title={doc.error}>{doc.error}</p>}
                     </div>
-                    <button onClick={() => handleDeleteDoc(doc.id)} className="rounded p-1 text-slate-500 opacity-0 hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100" title="Delete">
-                      <Trash2 size={14} />
-                    </button>
+                    <div className="flex flex-col gap-1">
+                      <button onClick={() => handleDeleteDoc(doc.id)} className="rounded p-1 text-slate-500 opacity-0 hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100" title="Delete">
+                        <Trash2 size={14} />
+                      </button>
+                      {doc.status !== 'ready' && (
+                        <button onClick={() => handleRetryDoc(doc.id)} className="rounded p-1 text-slate-500 opacity-0 hover:bg-cyan/10 hover:text-cyan group-hover:opacity-100" title="Retry ingest">
+                          <RotateCcw size={14} />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
