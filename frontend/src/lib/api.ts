@@ -137,7 +137,7 @@ export async function streamAsk(chatId: string, question: string, handlers: Stre
   const decoder = new TextDecoder()
   let buffer = ''
   let eventName = 'message'
-
+  let finished = false
   while (true) {
     const { done, value } = await reader.read()
     if (done) break
@@ -156,11 +156,12 @@ export async function streamAsk(chatId: string, question: string, handlers: Stre
         const payload = JSON.parse(data)
         if (eventName === 'token') handlers.onToken(payload.text || '')
         else if (eventName === 'citations') handlers.onCitations(payload || [])
-        else if (eventName === 'error') handlers.onError(payload.message || 'Stream error')
-        else if (eventName === 'done') handlers.onDone()
+        else if (eventName === 'error') { handlers.onError(payload.message || 'Stream error'); finished = true }
+        else if (eventName === 'done') { handlers.onDone(); finished = true }
       } catch {
         // ignore malformed chunk
       }
     }
   }
+  if (!finished) handlers.onDone()
 }

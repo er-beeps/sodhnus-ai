@@ -42,9 +42,9 @@ class Settings(BaseSettings):
     embedding_provider: str = "openai_compatible"
     embedding_api_url: str = ""   # falls back to openrouter_api_url / provider default
     embedding_api_key: str = ""   # falls back to openrouter_api_key / openai_api_key
-    embedding_model: str = "text-embedding-3-small"
+    embedding_model: str = ""
 
-    chat_model: str = "gpt-4o-mini"
+    chat_model: str = ""
 
 
 settings = Settings()

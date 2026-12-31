@@ -110,9 +110,9 @@ async def ask(chat_id: UUID, body: AskIn, user: User = Depends(current_user), db
     await db.commit()
 
     # retrieve context
-    chunks = search(body.question, doc_ids, limit=6)
+    chunks = await search(body.question, doc_ids, db, limit=6)
     messages = build_prompt(body.question, chunks, history)
-
+    
     async def event_stream():
         answer_parts: list[str] = []
         try:
@@ -120,10 +120,6 @@ async def ask(chat_id: UUID, body: AskIn, user: User = Depends(current_user), db
                 answer_parts.append(token)
                 yield {"event": "token", "data": json.dumps({"text": token})}
             citations = format_citations(chunks)
-            yield {"event": "citations", "data": json.dumps(citations)}
-            yield {"event": "done", "data": "{}"}
-
-            # persist assistant message
             async with (await _new_session()) as s2:
                 msg = Message(
                     chat_id=chat.id,
@@ -133,6 +129,8 @@ async def ask(chat_id: UUID, body: AskIn, user: User = Depends(current_user), db
                 )
                 s2.add(msg)
                 await s2.commit()
+            yield {"event": "citations", "data": json.dumps(citations)}
+            yield {"event": "done", "data": "{}"}
         except Exception as e:
             yield {"event": "error", "data": json.dumps({"message": str(e)})}
 

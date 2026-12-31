@@ -13,6 +13,13 @@ class ChunkPayload:
     section_title: str | None = None
 
 
+def _is_useful_chunk(text: str) -> bool:
+    if len(text) < 40:
+        return False
+    alpha = sum(ch.isalpha() for ch in text)
+    return alpha >= 20 and (alpha / max(len(text), 1)) >= 0.2
+
+
 def chunk_text(text: str, *, max_chars: int = 2200, overlap: int = 250, **meta) -> list[ChunkPayload]:
     cleaned = " ".join(text.split())
     if not cleaned:
@@ -28,7 +35,7 @@ def chunk_text(text: str, *, max_chars: int = 2200, overlap: int = 250, **meta) 
             if pivot != -1:
                 end = pivot + 1
         piece = cleaned[start:end].strip()
-        if piece:
+        if _is_useful_chunk(piece):
             chunks.append(ChunkPayload(text=piece, chunk_index=idx, **meta))
             idx += 1
         if end >= len(cleaned):
